@@ -1,0 +1,90 @@
+import SwiftCrossUI
+import SerraCore
+
+enum Aba {
+    case fila, conferencia
+
+    var rotulo: String {
+        switch self {
+        case .fila: "Fila"
+        case .conferencia: "Conferência"
+        }
+    }
+
+    var titulo: String {
+        switch self {
+        case .fila: "Fila da recepção"
+        case .conferencia: "Conferência"
+        }
+    }
+}
+
+struct RecepcaoView: View {
+    @State var fila: Fila
+    @State var aba = Aba.fila
+    let recusadas: Int
+
+    init(leitura: Leitura) {
+        _fila = State(wrappedValue: leitura.fila)
+        recusadas = leitura.rejeitadas.count
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(aba.titulo)
+                .font(.largeTitle)
+                .fontWeight(.bold)
+                .foregroundColor(Estilo.texto)
+            switch aba {
+            case .fila:
+                ChamadaView(fila: $fila, recusadas: recusadas)
+            case .conferencia:
+                ConferenciaView(fila: fila)
+            }
+            Spacer()
+            BarraDeAbas(aba: $aba)
+        }
+        .frame(maxHeight: .infinity)
+    }
+}
+
+struct BarraDeAbas: View {
+    @Binding var aba: Aba
+
+    var body: some View {
+        HStack(spacing: 6) {
+            botao(.fila)
+            botao(.conferencia)
+        }
+        .padding(6)
+        .background(
+            ZStack {
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(Estilo.cartao)
+                RoundedRectangle(cornerRadius: 16)
+                    .stroke(Estilo.borda)
+            }
+        )
+    }
+
+    func botao(_ alvo: Aba) -> some View {
+        Button(action: { aba = alvo }) {
+            Text(alvo.rotulo)
+                .fontWeight(aba == alvo ? .semibold : .regular)
+                .foregroundColor(corDoTexto(alvo))
+                .frame(width: 160)
+                .padding(10)
+                .background(fundo(alvo))
+                .cornerRadius(12)
+        }
+        .buttonStyle(.plain)
+    }
+
+    func corDoTexto(_ alvo: Aba) -> Color {
+        aba == alvo ? Estilo.azul : Estilo.cinza
+    }
+
+    func fundo(_ alvo: Aba) -> Color {
+        aba == alvo ? Estilo.azulClaro : Estilo.cartao
+    }
+}

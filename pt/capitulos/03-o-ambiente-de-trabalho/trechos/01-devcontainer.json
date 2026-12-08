@@ -1,0 +1,13 @@
+{
+  "name": "Swift One",
+  "image": "swift:6.4",
+  "capAdd": ["SYS_PTRACE"],
+  "securityOpt": ["seccomp=unconfined"],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "swiftlang.swift-vscode"
+      ]
+    }
+  }
+}

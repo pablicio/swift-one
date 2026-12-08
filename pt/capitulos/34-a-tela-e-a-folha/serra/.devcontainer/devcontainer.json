@@ -1,0 +1,13 @@
+{
+  "name": "Swift One - Recepção",
+  "image": "swift:6.4",
+  "postCreateCommand": "sh .devcontainer/gtk.sh",
+  "forwardPorts": [8085],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "swiftlang.swift-vscode"
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+Amélia;0243
+Davi;-
+Inês;
+linha sem separador
+Benedito;0198

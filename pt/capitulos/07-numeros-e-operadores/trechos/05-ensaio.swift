@@ -1,0 +1,5 @@
+print(Int.max)
+print(Int.min)
+print(Int8.max)
+print(UInt8.max)
+print(MemoryLayout<Int>.size)

@@ -1,0 +1,7 @@
+print("Serra Nova")
+print("chamada às", 7, "horas")
+print("sem quebra", terminator: " ")
+print("na mesma linha")
+print("a", "b", "c", separator: "-")
+print()
+print("fim")

@@ -1,0 +1,10 @@
+settings set plugin.process.gdb-remote.packet-timeout 60
+breakpoint set --name chegar
+run lista manha.txt
+frame variable paciente.nome
+bt 3
+continue
+frame variable paciente.nome
+breakpoint delete --force
+continue
+quit
